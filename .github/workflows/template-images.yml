@@ -58,7 +58,7 @@ jobs:
           buildkitd-config-inline: |
             [worker.oci]
               max-parallelism = 1
-      - uses: regclient/actions/regctl-installer@dd58ad94f76adb73d8ac1bf75ed25f01545d5b32 # main
+      - uses: regclient/actions/regctl-installer@1516fd3e2a1a415d6617e139f0b07a490db3bd9c # main
         if: inputs.publish
         with:
           release: v0.11.7
@@ -118,7 +118,7 @@ jobs:
         run: |
           python3 scripts/build_group.py extract --entry "$ENTRY" --attempt "$ATTEMPT" \
             --bundles "$RUNNER_TEMP/build-results" --out "$RUNNER_TEMP/digests"
-      - uses: regclient/actions/regctl-installer@dd58ad94f76adb73d8ac1bf75ed25f01545d5b32 # main
+      - uses: regclient/actions/regctl-installer@1516fd3e2a1a415d6617e139f0b07a490db3bd9c # main
         with:
           release: v0.11.7
       - name: Publish and verify tags
