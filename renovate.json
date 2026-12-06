@@ -248,10 +248,12 @@
     {
       "customType": "regex",
       "managerFilePatterns": [
-        "/^\\.github\\/workflows\\/template-images\\.yml$/"
+        "/^\\.github\\/workflows\\/template-images\\.yml$/",
+        "/^tests\\/check_publication\\.py$/"
       ],
       "matchStrings": [
-        "release: (?<currentValue>v[0-9.]+)"
+        "release: (?<currentValue>v[0-9.]+)",
+        "ghcr\\.io/regclient/regctl:(?<currentValue>v[0-9.]+)"
       ],
       "depNameTemplate": "regclient/regclient",
       "datasourceTemplate": "github-releases",

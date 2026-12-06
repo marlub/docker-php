@@ -40,7 +40,7 @@ class BuildGroupTests(RepositoryTests):
             self.assertTrue(all(len(g['variants']) == 1 and g['variants'][0]['node'] == '24'
                                 for g in plan['buildgroups']))
         before = self.git('rev-parse', 'HEAD')
-        self.change_arg('8.4', 'REDIS_VERSION', '6.3.99')
+        self.bump_arg('8.4', 'REDIS_VERSION')
         self.commit()
         plan = create_ci_plan(self.entries(), self.root, before)
         self.assert_groups(plan)
@@ -94,7 +94,7 @@ class SelectionPurposeTests(RepositoryTests):
         if filename == 'docker-bake.hcl':
             path.write_text(content.replace('127.0.0.1', '127.0.0.2'))
         elif filename == 'build/php/8.3.hcl':
-            self.change_arg('8.3', 'REDIS_VERSION', '6.3.99')
+            self.bump_arg('8.3', 'REDIS_VERSION')
         else:
             path.write_text(content.replace('RUN cp ', 'RUN cp -v ', 1) if filename in ('Dockerfile', 'Dockerfile.debian') else content + '\n')
         self.commit()
@@ -265,7 +265,7 @@ class PiePublicationSelectionTests(RepositoryTests):
                 if case == 'node':
                     self.change_node()
                 elif case == 'minor':
-                    self.change_arg('8.3', 'REDIS_VERSION', '6.3.99')
+                    self.bump_arg('8.3', 'REDIS_VERSION')
                 else:
                     filename = {'lock': 'build/apk/3.24/amd64.json',
                                 'composer': 'Dockerfile', 'helper': 'scripts/build_pie_extension.sh',
@@ -354,7 +354,7 @@ class PiePublicationSelectionTests(RepositoryTests):
     def test_multicommit_push_manual_selection_and_initial_push(self):
         self.change_pie()
         pie_commit = self.commit()
-        self.change_arg('8.4', 'REDIS_VERSION', '6.3.99')
+        self.bump_arg('8.4', 'REDIS_VERSION')
         self.commit()
         entries = self.entries()
         all_tags = {entry['tagMinor'] for entry in entries}
@@ -378,7 +378,7 @@ class PiePublicationSelectionTests(RepositoryTests):
         for entry in candidates:
             self.assertEqual(is_candidate_superseded(entry, self.root),
                              bool(entry['node']) and entry['dockerfile'] == 'Dockerfile')
-        self.change_arg('8.4', 'REDIS_VERSION', '6.3.99')
+        self.bump_arg('8.4', 'REDIS_VERSION')
         self.commit()
         for entry in candidates:
             self.assertEqual(is_candidate_superseded(entry, self.root),

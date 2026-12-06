@@ -101,7 +101,7 @@ class FamilyConfigurationTests(RepositoryTests):
         self.assertEqual(len(selected['phpimages']), 3)
         self.assertTrue(all(v['distribution'] == 'debian' for v in selected['phpimages']))
         before = self.git('rev-parse', 'HEAD')
-        self.change_arg('8.4', 'REDIS_VERSION', '6.3.99')
+        self.bump_arg('8.4', 'REDIS_VERSION')
         self.commit()
         selected = create_ci_plan(self.entries(), self.root, before)
         self.assertEqual(len(selected['phpimages']), 8)

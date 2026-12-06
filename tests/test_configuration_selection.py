@@ -143,7 +143,7 @@ class ConfigurationSelectionTests(RepositoryTests):
 
     def test_shared_minor_extensions_select_all_its_releases(self):
         expected = self.tags(lambda entry: entry['minor'] == '8.4')
-        self.change_arg('8.4', 'REDIS_VERSION', '6.3.99')
+        self.bump_arg('8.4', 'REDIS_VERSION')
         self.commit()
         self.assert_selected(self.fixture_ref, expected)
 

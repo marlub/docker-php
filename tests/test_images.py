@@ -69,6 +69,14 @@ class RepositoryTests(unittest.TestCase):
             content = content.replace('  default = {\n', f'  default = {{\n    {key} = {json.dumps(value)}\n', 1)
         path.write_text(content)
 
+    def bump_arg(self, minor, key):
+        """Raise the last number of a pinned version so the pin always changes."""
+        content = (self.root / f'build/php/{minor}.hcl').read_text()
+        current = json.loads(re.search(rf'(?m)^    {key} = ("[^"\n]+")$', content)[1])
+        value = re.sub(r'\d+(?!.*\d)', lambda m: str(int(m[0]) + 1), current)
+        self.change_arg(minor, key, value)
+        return value
+
     def change_node(self):
         path = self.root / 'Dockerfile'
         path.write_text(re.sub(r'node:24\.\d+\.\d+-', 'node:24.999.0-', path.read_text()))
@@ -148,13 +156,13 @@ class SelectionTests(RepositoryTests):
         expected = {entry['tagMinor']: dict(entry['extension_versions']) for entry in original}
         for minor in ('8.2', '8.3', '8.4', '8.5'):
             before = self.git('rev-parse', 'HEAD')
-            self.change_arg(minor, 'REDIS_VERSION', '6.3.99')
+            redis = self.bump_arg(minor, 'REDIS_VERSION')
             self.commit()
             entries = self.entries()
             self.assertEqual(len(affected_image_tags(entries, self.root, before)), 4)
             for entry in entries:
                 if entry['minor'] == minor:
-                    expected[entry['tagMinor']]['redis'] = '6.3.99'
+                    expected[entry['tagMinor']]['redis'] = redis
             self.assertEqual({entry['tagMinor']: entry['extension_versions'] for entry in entries}, expected)
 
     def test_new_minor_can_exclude_an_unsupported_extension(self):
@@ -246,7 +254,7 @@ class SelectionTests(RepositoryTests):
         self.assertEqual(affected_image_tags([dict(e, distribution_release='3.25') for e in self.entries()], self.root, self.base), set())
 
     def test_mixed_changes_across_multiple_push_commits(self):
-        self.change_arg('8.2', 'REDIS_VERSION', '6.3.1'); self.commit()
+        self.bump_arg('8.2', 'REDIS_VERSION'); self.commit()
         self.change_arg('8.3', 'XHPROF_COMMIT', 'a' * 40); self.commit()
         tags = affected_image_tags(self.entries(), self.root, self.base)
         self.assertEqual(len(tags), 8)
@@ -386,7 +394,7 @@ class PublicationWorkflowTests(unittest.TestCase):
         self.assertIn('--candidates "$RUNNER_TEMP/digests"', script)
         self.assertNotIn('no-cache', script)
         self.assertNotIn('workflow_dispatch', script)
-        self.assertIn('release: v0.11.7', workflow)
+        self.assertRegex(workflow, r'release: v\d+\.\d+\.\d+\n')
         summary = step_script(IMAGE_WORKFLOW, 'Publication summary')
         self.assertIn('result=Failed', summary)
         self.assertIn('result="${RESULT:-Failed}"', summary)

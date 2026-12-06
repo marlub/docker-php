@@ -83,7 +83,7 @@ class ReleaseAliasTests(RepositoryTests):
 
     def test_lower_minor_update_does_not_supersede_latest(self):
         previous = next(e for e in self.entries() if 'latest' in e['publishTags'])
-        self.change_arg('8.2', 'REDIS_VERSION', '6.3.99')
+        self.bump_arg('8.2', 'REDIS_VERSION')
         self.commit()
         self.assertFalse(is_candidate_superseded(previous, self.root))
 
