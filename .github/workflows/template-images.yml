@@ -61,7 +61,7 @@ jobs:
       - uses: regclient/actions/regctl-installer@1516fd3e2a1a415d6617e139f0b07a490db3bd9c # main
         if: inputs.publish
         with:
-          release: v0.11.7
+          release: v0.12.0
       - name: Build and test selected family variants
         uses: ./.github/actions/build-group
         with:
@@ -120,7 +120,7 @@ jobs:
             --bundles "$RUNNER_TEMP/build-results" --out "$RUNNER_TEMP/digests"
       - uses: regclient/actions/regctl-installer@1516fd3e2a1a415d6617e139f0b07a490db3bd9c # main
         with:
-          release: v0.11.7
+          release: v0.12.0
       - name: Publish and verify tags
         id: publication
         env:
