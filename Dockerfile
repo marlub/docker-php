@@ -2,7 +2,7 @@
 # check=skip=InvalidDefaultArgInFrom
 ARG PHP_BASE_IMAGE
 ARG NODE_BASE_IMAGE="node:24.23.0-alpine3.24@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c"
-ARG PIE_IMAGE="ghcr.io/php/pie:1.6.1-bin@sha256:2ca18ec63249ff2d8b9936afeea88ab2e9225041980c16b7ad99ce0fccb014a6"
+ARG PIE_IMAGE="ghcr.io/php/pie:1.6.2-bin@sha256:c61398293d86c1d95155e54d666333b14efa4d489e52384a9ce2adb3b70c8f59"
 ARG COMPOSER_IMAGE="ghcr.io/composer/docker:2.11.3-bin@sha256:2990de2e55e336422625cdac47b76dcf66a19e5b624d9c8b2f2c30a016242a58"
 
 FROM ${PIE_IMAGE} AS pie
