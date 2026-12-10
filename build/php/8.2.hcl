@@ -7,7 +7,7 @@ variable "PHP_8_2" {
     # renovate: datasource=packagist depName=phpredis/phpredis
     REDIS_VERSION = "6.3.0"
     # renovate: datasource=packagist depName=php-amqp/php-amqp
-    AMQP_VERSION = "2.2.0"
+    AMQP_VERSION = "2.3.0"
     # renovate: datasource=packagist depName=xdebug/xdebug
     XDEBUG_VERSION = "3.5.3"
     # renovate: datasource=packagist depName=pecl/pcov
