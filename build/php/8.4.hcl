@@ -1,7 +1,7 @@
 variable "PHP_8_4" {
   type = map(string)
   default = {
-    PHP_BASE_IMAGE = "php:8.4.28-fpm-alpine3.24@sha256:c0e41e0c856bf97b2e749f40a804031ce938d0d496c4c7d91ad416d993172826"
+    PHP_BASE_IMAGE = "php:8.4.29-fpm-alpine3.24@sha256:fc7f7fa618b5551960a95f08d65193dcd9af35eebb166ab7ffc07b34e08e4729"
     EXTENSIONS = "bcmath gd exif intl calendar ldap zip pcntl opcache sockets mysqli pdo_pgsql pdo_mysql redis amqp xdebug pcov xhprof opentelemetry grpc protobuf"
     PACKAGES = ""
     # renovate: datasource=packagist depName=phpredis/phpredis
@@ -51,7 +51,7 @@ target "_php-8-4-trixie" {
   inherits = ["_common", "_debian"]
   labels = { "io.github.marlub.docker-php.base-target" = "php-8-4-trixie", "io.github.marlub.docker-php.default-debian" = "true" }
   args = extension_args(merge(PHP_8_4, {
-    PHP_BASE_IMAGE = "php:8.4.28-fpm-trixie@sha256:89598ce2b089ebe8dd3772f7188a2d47300145fbcea6578de2db96c8e8f026bb"
+    PHP_BASE_IMAGE = "php:8.4.29-fpm-trixie@sha256:61fdc0a383c40c9b330460583ae64ef3d08c796a5fccdb2564be8da58f4e528b"
   }))
 }
 
