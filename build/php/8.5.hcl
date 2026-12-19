@@ -51,7 +51,7 @@ target "_php-8-5-trixie" {
   inherits = ["_common", "_debian"]
   labels = { "io.github.marlub.docker-php.base-target" = "php-8-5-trixie", "io.github.marlub.docker-php.default-debian" = "true" }
   args = extension_args(merge(PHP_8_5, {
-    PHP_BASE_IMAGE = "php:8.5.14-fpm-trixie@sha256:35085904729fc0bf800edc2269e1db176ce268eb4eb22e5c7b49795fbcc6bd0c"
+    PHP_BASE_IMAGE = "php:8.5.14-fpm-trixie@sha256:cd6d590efe8532def3daa3f755d27bb25e24b62824efc7171d3c56330c9856d1"
   }))
 }
 
