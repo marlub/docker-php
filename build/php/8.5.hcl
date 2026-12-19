@@ -1,7 +1,7 @@
 variable "PHP_8_5" {
   type = map(string)
   default = {
-    PHP_BASE_IMAGE = "php:8.5.14-fpm-alpine3.24@sha256:20396ec234895249d3d30801b2a408e20afc417e0189c4c3f68d45e376397d2a"
+    PHP_BASE_IMAGE = "php:8.5.14-fpm-alpine3.24@sha256:b572e5f3b5aed06301919cdff705f1ce8e26a2f80cba4ae2533b9a81829cfdd0"
     EXTENSIONS = "bcmath gd exif intl calendar ldap zip pcntl sockets mysqli pdo_pgsql pdo_mysql redis amqp xdebug pcov xhprof opentelemetry grpc protobuf"
     PACKAGES = ""
     # renovate: datasource=packagist depName=phpredis/phpredis
