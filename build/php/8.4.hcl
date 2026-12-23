@@ -5,7 +5,7 @@ variable "PHP_8_4" {
     EXTENSIONS = "bcmath gd exif intl calendar ldap zip pcntl opcache sockets mysqli pdo_pgsql pdo_mysql redis amqp xdebug pcov xhprof opentelemetry grpc protobuf"
     PACKAGES = ""
     # renovate: datasource=packagist depName=phpredis/phpredis
-    REDIS_VERSION = "6.3.0"
+    REDIS_VERSION = "6.4.0"
     # renovate: datasource=packagist depName=php-amqp/php-amqp
     AMQP_VERSION = "2.3.0"
     # renovate: datasource=packagist depName=xdebug/xdebug
